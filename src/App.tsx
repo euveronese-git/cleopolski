@@ -29,11 +29,13 @@ export default function App() {
   
   // Favorites persisted state
   const [favorites, setFavorites] = useState<string[]>(() => {
+    const knownIds = new Set(INITIAL_PROPERTIES.map((p) => p.id));
     try {
       const saved = localStorage.getItem('c_leopolski_favorites');
-      return saved ? JSON.parse(saved) : ['cg-101', 'cg-102'];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((id) => knownIds.has(id)) : [];
     } catch {
-      return ['cg-101', 'cg-102'];
+      return [];
     }
   });
 

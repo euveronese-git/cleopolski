@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Property } from '../types';
 import { getPropertyWhatsAppUrl, formatCurrencyBRL, DISPLAY_WHATSAPP } from '../utils/whatsapp';
 import { 
@@ -34,12 +34,23 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
   onToggleFavorite,
   onOpenMortgage
 }) => {
-  if (!property) return null;
-
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
   const [visitForm, setVisitForm] = useState({ name: '', phone: '', date: '', notes: '' });
   const [visitSubmitted, setVisitSubmitted] = useState(false);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setVisitSubmitted(false);
+  }, [property?.id]);
+
+  if (!property) return null;
+
+  const gallery = Array.isArray(property.images)
+    ? property.images.filter((img): img is string => typeof img === 'string' && img.length > 0)
+    : [];
+  const features = Array.isArray(property.features) ? property.features : [];
+  const cover = gallery[activeImageIndex] || gallery[0] || '';
 
   const whatsappUrl = getPropertyWhatsAppUrl(property.title, property.code, property.price);
 
@@ -60,9 +71,15 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-sm animate-fadeIn">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-sm animate-fadeIn"
+      onClick={onClose}
+    >
       {/* Modal Card */}
-      <div className="bg-[#FAF7F2] rounded-2xl shadow-2xl border border-[#E0D6C8] w-full max-w-5xl max-h-[92vh] overflow-y-auto relative flex flex-col my-auto">
+      <div
+        className="bg-[#FAF7F2] rounded-2xl shadow-2xl border border-[#E0D6C8] w-full max-w-5xl max-h-[92vh] overflow-y-auto relative flex flex-col my-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Modal Sticky Header Bar */}
         <div className="sticky top-0 z-20 bg-[#FAF7F2]/95 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-[#E6DFD5] flex items-center justify-between">
@@ -110,21 +127,27 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
           {/* Main Photo Gallery View */}
           <div className="space-y-3">
             <div className="relative aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-md bg-[#2A1B14]">
-              <img
-                src={property.images[activeImageIndex]}
-                alt={property.title}
-                className="w-full h-full object-cover transition-all duration-300"
-                referrerPolicy="no-referrer"
-              />
+              {cover ? (
+                <img
+                  src={cover}
+                  alt={property.title}
+                  className="w-full h-full object-cover transition-all duration-300"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-amber-100/80 text-sm">
+                  Sem foto cadastrada
+                </div>
+              )}
               <div className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm">
-                Foto {activeImageIndex + 1} de {property.images.length}
+                Foto {gallery.length ? activeImageIndex + 1 : 0} de {gallery.length}
               </div>
             </div>
 
             {/* Thumbnails Row */}
-            {property.images.length > 1 && (
+            {gallery.length > 1 && (
               <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
-                {property.images.map((img, idx) => (
+                {gallery.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
@@ -231,12 +254,16 @@ export const PropertyModal: React.FC<PropertyModalProps> = ({
                   Destaques e Diferenciais
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#3E2723]">
-                  {property.features.map((feat, i) => (
+                  {features.length > 0 ? features.map((feat, i) => (
                     <div key={i} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#FAF7F2]">
                       <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0" />
                       <span>{feat}</span>
                     </div>
-                  ))}
+                  )) : (
+                    <p className="text-xs text-[#8D6E63] col-span-2">
+                      Os diferenciais deste imóvel estão na descrição acima.
+                    </p>
+                  )}
                 </div>
               </div>
 

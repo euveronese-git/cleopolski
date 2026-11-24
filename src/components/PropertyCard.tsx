@@ -17,17 +17,29 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   onSelectProperty,
 }) => {
   const whatsappUrl = getPropertyWhatsAppUrl(property.title, property.code, property.price);
+  const cover = Array.isArray(property.images)
+    ? property.images.find((img): img is string => typeof img === 'string' && img.length > 0)
+    : undefined;
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-[#E0D6C8] flex flex-col group">
+    <div
+      className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-[#E0D6C8] flex flex-col group cursor-pointer"
+      onClick={() => onSelectProperty(property)}
+    >
       {/* Image Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F0EB]">
-        <img
-          src={property.images[0]}
-          alt={property.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          referrerPolicy="no-referrer"
-        />
+        {cover ? (
+          <img
+            src={cover}
+            alt={property.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            referrerPolicy="no-referrer"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-[#8D6E63] text-sm">
+            Sem foto
+          </div>
+        )}
 
         {/* Gradient Overlay for badges */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
@@ -94,9 +106,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           </div>
 
           {/* Title */}
-          <h3 
-            onClick={() => onSelectProperty(property)}
-            className="font-serif-brand font-bold text-lg text-[#3E2723] hover:text-[#C5A059] transition-colors cursor-pointer line-clamp-2 mb-3 leading-snug"
+          <h3
+            className="font-serif-brand font-bold text-lg text-[#3E2723] group-hover:text-[#C5A059] transition-colors line-clamp-2 mb-3 leading-snug"
           >
             {property.title}
           </h3>
@@ -140,7 +151,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         {/* Action Buttons: WhatsApp & Details */}
         <div className="grid grid-cols-2 gap-2 mt-2 pt-1">
           <button
-            onClick={() => onSelectProperty(property)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectProperty(property);
+            }}
             className="flex items-center justify-center gap-1.5 bg-[#FAF7F2] hover:bg-[#EFE9E0] text-[#3E2723] font-semibold text-xs py-2.5 px-3 rounded-xl border border-[#D5C9B8] transition-colors"
           >
             <Eye className="w-3.5 h-3.5 text-[#C5A059]" />
@@ -152,6 +166,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-xs py-2.5 px-3 rounded-xl shadow-sm transition-all duration-300"
           >
             <MessageCircle className="w-3.5 h-3.5 fill-current" />

@@ -29,8 +29,13 @@ export const PropertyGrid: React.FC<PropertyGridProps> = ({
       return false;
     }
     // Type (casa, apartamento, etc.)
-    if (filters.type !== 'todos' && prop.type !== filters.type) {
-      return false;
+    if (filters.type !== 'todos') {
+      const matchesType =
+        prop.type === filters.type ||
+        (filters.type === 'sitio' && prop.type === 'terreno');
+      if (!matchesType) {
+        return false;
+      }
     }
     // Neighborhood
     if (filters.neighborhood && filters.neighborhood !== '' && !prop.neighborhood.toLowerCase().includes(filters.neighborhood.toLowerCase())) {
@@ -161,9 +166,9 @@ export const PropertyGrid: React.FC<PropertyGridProps> = ({
         {/* Property Grid Container */}
         {sortedProperties.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sortedProperties.map((prop) => (
+            {sortedProperties.map((prop, index) => (
               <PropertyCard
-                key={prop.id}
+                key={`${prop.code}-${prop.title}-${index}`}
                 property={prop}
                 isFavorite={favorites.includes(prop.id)}
                 onToggleFavorite={onToggleFavorite}
