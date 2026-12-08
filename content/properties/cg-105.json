@@ -1,17 +1,23 @@
 {
-  "areaSqM": 70,
-  "parkingSpaces": 1,
-  "bathrooms": -1,
-  "iptuAnnual": "",
-  "price": 2200,
-  "city": "Rio de Janeiro",
+  "id": "cg-007",
   "code": "REF-CL007",
-  "featured": false,
-  "neighborhood": "Campo Grande (centro)",
-  "state": "RJ",
-  "address": "Rua Amaral Costa",
-  "bedrooms": 2,
   "title": "Casa Segundo Piso Amaral Costa",
+  "type": "casa",
+  "category": "aluguel",
+  "price": 1300,
+  "condoFee": 0,
+  "iptuAnnual": "",
+  "neighborhood": "Campo Grande (centro)",
+  "address": "Rua Amaral Costa",
+  "city": "Rio de Janeiro",
+  "state": "RJ",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "suites": 0,
+  "parkingSpaces": 1,
+  "areaSqM": 70,
+  "featured": false,
+  "description": "\nAlugo! Casa segundo piso; Composta de 2 quartos, sala, cozinha, banheiro e quintal não tem garagem.\nRua Amaral Costa,  Centro de Campo Grande.\nLocalizada próxima a bares e restaurantes charmosos, escolas renomadas, farmácias, um shopping center e supermercados, essa residência conecta você a todas as facilidades da região, sem abrir mão da tranquilidade típica do Campo Grande. Se você busca praticidade, entre em contato agora mesmo e agende sua visita para conhecer pessoalmente o lar que vai transformar seu dia a dia!\n\n\nZenilda (21) 992633503\nCèlia (21) 972860230\n",
   "images": [
     "/uploads/whatsapp-image-2025-05-27-at-14.54.45.jpeg",
     "/uploads/whatsapp-image-2025-05-27-at-14.54.47-1-.jpeg",
@@ -24,12 +30,6 @@
     "/uploads/whatsapp-image-2025-05-27-at-14.54.48-4-.jpeg",
     "/uploads/whatsapp-image-2025-05-27-at-14.54.49.jpeg"
   ],
-  "condoFee": 0,
-  "type": "casa",
-  "suites": 0,
-  "id": "cg-007",
-  "createdAt": "2026-07-20",
-  "description": "\nAlugo! Casa segundo piso; Composta de 2 quartos, sala, cozinha, banheiro e quintal não tem garagem.\nRua Amaral Costa,  Centro de Campo Grande.\nLocalizada próxima a bares e restaurantes charmosos, escolas renomadas, farmácias, um shopping center e supermercados, essa residência conecta você a todas as facilidades da região, sem abrir mão da tranquilidade típica do Campo Grande. Se você busca praticidade, entre em contato agora mesmo e agende sua visita para conhecer pessoalmente o lar que vai transformar seu dia a dia!\n\n\nZenilda (21) 992633503\nCèlia (21) 972860230\n",
   "features": [
     "Casa Linear Independente (Sem Condomínio)",
     "Quintal Arborizado",
@@ -38,5 +38,5 @@
     "Doc. 100% Ok para Financiamento Bancário",
     "Próximo a Escolas e Comércio"
   ],
-  "category": "aluguel"
+  "createdAt": "2026-07-20"
 }
